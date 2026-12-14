@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="./index.js" defer></script>
+</head>
+<body>
+    <header class="bg-[#3b82f6] !pl-[1rem] text-[#fff] h-[3.5rem] flex items-center text-[1.6rem] md:!pl-[3rem]">
+        <span>Health<b>Check</b></span>
+    </header>
+    <section class="about !mt-[2rem] flex flex-col gap-[1rem] justify-center items-center text-center w-[100%]">
+        <h1 class="text-3xl md:text-4xl font-bold tracking-tight">BMI Calculator</h1>
+        <p class="w-[60%] text-center text-[0.7rem] md:text-[1rem]">BMI is a measurement of a person's leanness or corpulence based on their height and weight, and is intended to quantify tissue mass. It is widely used as a general indicator of whether a person has a healthy body weight for their height.</p>
+    </section>
+    <section class="details flex flex-col items-center justify-center gap-[1rem] !my-[2rem] md:flex-row">
+        <div class="form-section h-[80vh] bg-[#3b82f61a] border border-[#3b82f6b3] !p-[2rem] md:h-[70vh] lg:h-[100vh] w-[90%] rounded-md shadow-[0_0_15px_2px_#00000033] md:w-[45%] lg:w-[30%]">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-center !mb-[1rem]">Calculator</h1>
+            <form action="" id="bmi-form" class="flex gap-[1.5rem] flex-col justify-center pl-[5px]">
+                <div class="gender flex flex-col gap-[0.2rem]">
+                    <label for="">Gender</label>
+                    <div class="flex gap-[1rem]">
+                        <span id="female" class="!py-[12px] !px-[1rem] w-[50%] cursor-pointer bg-[#fff] border-none rounded-md text-center shadow-[0_0_20px_#0000000f]">Female</span>
+                        <span id="male" class="!py-[12px] !px-[1rem] w-[50%] cursor-pointer bg-[#fff] border-none rounded-md text-center shadow-[0_0_20px_#0000000f]">Male</span>
+                    </div>
+
+                </div>
+                
+                <div>
+                    <label for="">Age</label><br>
+                    <input type="text" placeholder="Enter Age" id="age-value" class="w-full !py-[12px] !pl-[2px] rounded-md shadow-[0_0_20px_#0000000f] border-none bg-[#fff] focus:!outline-none focus:!border focus:border-solid focus:!border-blue-500/70 focus:!bg-white">
+                </div>
+                <div>
+                    <label for="">Height</label><br>
+                    <input type="text" placeholder="Enter Height" id="height-value" class="w-[75%] !py-[12px] !pl-[2px] rounded-md shadow-[0_0_20px_#0000000f] border-none bg-[#fff] focus:!outline-none focus:!border focus:border-solid focus:!border-blue-500/70 focus:!bg-white lg:w-[80%]">
+                    <select name="" id="select-height" required class="bg-[#fff] !py-[12px] w-[23%] lg:w-[18.6%] py-[10px] border-none rounded-md shadow-[0_0_20px_#0000000f] focus:!outline-none focus:!border focus:border-solid focus:!border-blue-500/70 focus:!bg-white" >
+                        <option value="m">m</option>
+                        <option value="cm">cm</option>
+                        <option value="ft">ft</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="">Weight</label><br>
+                    <input type="text" placeholder="Enter Weight" id="weight-value" class="w-[75%] !py-[12px] !pl-[2px] rounded-md shadow-[0_0_20px_#0000000f] border-none bg-[#fff] focus:!outline-none focus:!border focus:border-solid focus:!border-blue-500/70 focus:!bg-white lg:w-[80%]">
+                    <select name="" id="select-weight" required class="bg-[#fff] !py-[12px] w-[23%] lg:w-[18.6%] py-[10px] border-none rounded-md shadow-[0_0_20px_#0000000f] focus:!outline-none focus:!border focus:border-solid focus:!border-blue-500/70 focus:!bg-white">
+                        <option value="kg">kg</option>
+                        <option value="lbs">lbs</option>
+                    </select>
+                </div>
+                <p id="error-message" class="text-[0.6rem] text-[red]"></p>
+                <button type="submit" class="!py-[12px] bg-[#3b82f6] border-none rounded-md text-[#fff] cursor-pointer shadow-[0_0_20px_#0000000f] duration-[0.6s] ease hover:bg-[#1049a3]">Calculate</button>
+            </form>
+        </div>
+        <div class="display-section h-[80vh] bg-[#d1e1fa1a] border border-[#000] !p-[2rem] lg:h-[100vh] md:h-[70vh] w-[90%] flex gap-[2rem] flex-col items-center justify-center rounded-md shadow-[0_0_15px_2px_#00000033] md:w-[45%] lg:w-[30%]">
+            <div class="answer">
+                <span class="text-[2rem] font-semibold">Your BMI is:</span> 
+                <span id="result-value" class="text-[2rem] font-semibold">0</span>
+            </div>
+            <div class="rules flex justify-between w-[80%] !px-[0.5rem]">
+                <div class="flex gap-[10px] flex-col items-center">
+                    <span class="text-[0.6rem] font-semibold">underweight</span>
+                    <span class="text-[0.6rem] font-semibold"> less than 18.4 </span>
+                </div>
+                <div class="flex gap-[10px] flex-col items-center">
+                    <span class="text-[0.6rem] font-semibold">normal</span>
+                    <span class="text-[0.6rem] font-semibold"> 18.5 - 24.9 </span>
+                </div>
+                <div class="flex gap-[10px] flex-col items-center">
+                    <span class="text-[0.6rem] font-semibold">overweight</span>
+                    <span class="text-[0.6rem] font-semibold">25.0 - 29.9 </span>
+                </div>
+                <div class="flex gap-[10px] flex-col items-center">
+                    <span class="text-[0.6rem] font-semibold">obese</span>
+                    <span class="text-[0.6rem] font-semibold"> 30.0+</span>
+                </div>
+            </div>
+            <!-- for the line -->
+            <div class="bmi-line w-[85%] h-[9px] rounded-xl bg-[linear-gradient(to_right,#3B82F6_0%,#22C55E_43%,#EAB308_53%,#EF4444_86%)]"></div>
+            <!-- the result text -->
+            <p>You Are: <span id="result-display"></span></p>
+            <!-- for the tips -->
+            <div id="the-tips">
+                <div class="weight " id="under-weight">
+                    <p>Tips for underweight</p>
+                    <span>The goal is to nourish your body safely and build healthy lean mass.</span>
+                    <li>
+                        <ul><b>-</b> Choose nutrient-dense foods.</ul>
+                        <ul><b>-</b> Eat smaller, frequent meals.</ul>
+                        <ul><b>-</b> Prioritize strength training.</ul>
+                        <ul><b>-</b> Consult a doctor for sudden drops.</ul>
+                    </li>
+                </div>
+                 <div class="weight " id="normal-weight">
+                    <p>Tips for Normal weight</p>
+                    <span>The goal is to maintain the weight and protect your health</span>
+                    <li>
+                        <ul><b>-</b> Follow a balanced plate model.</ul>
+                        <ul><b>-</b> Aim for consistent weekly movement.</ul>
+                        <ul><b>-</b> Prioritize quality sleep.</ul>
+                        <ul><b>-</b> Monitor holistic health markers.</ul>
+                    </li>
+                </div>
+                 <div class="weight " id="over-weight">
+                    <p>Tips for Over weight</p>
+                    <span>The goal is to build sustainable daily habits that balance energy and support heart health.</span>
+                    <li>
+                        <ul><b>-</b> Increase fiber and protein intake.</ul>
+                        <ul><b>-</b> Swap sugary drinks for water.</ul>
+                        <ul><b>-</b> Add daily walking habits.</ul>
+                        <ul><b>-</b> Practice mindful eating. </ul>
+                    </li>
+                </div>
+                 <div class="weight " id="obese">
+                    <p>Tips for Obesity</p>
+                    <span>The goal is to focus on steady, manageable progress and partner with professionals for support.</span>
+                    <li>
+                       <ul><b>-</b> Aim for modest initial milestones.</ul>
+                        <ul><b>-</b> Choose joint-friendly exercises.</ul>
+                        <ul><b>-</b> Make one small habit change at a time.</ul>
+                        <ul><b>-</b> Partner with a healthcare team. </ul>
+                    </li>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
