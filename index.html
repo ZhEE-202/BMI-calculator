@@ -17,7 +17,7 @@
         <p class="w-[60%] text-center text-[0.7rem] md:text-[1rem]">BMI is a measurement of a person's leanness or corpulence based on their height and weight, and is intended to quantify tissue mass. It is widely used as a general indicator of whether a person has a healthy body weight for their height.</p>
     </section>
     <section class="details flex flex-col items-center justify-center gap-[1rem] !my-[2rem] md:flex-row">
-        <div class="form-section h-[80vh] bg-[#3b82f61a] border border-[#3b82f6b3] !p-[2rem] md:h-[70vh] lg:h-[100vh] w-[90%] rounded-md shadow-[0_0_15px_2px_#00000033] md:w-[45%] lg:w-[30%]">
+        <div class="form-section min-h-[80vh] h-auto bg-[#3b82f61a] border border-[#3b82f6b3] !p-[2rem] md:min-h-[65vh]  lg:h-[100vh] w-[90%] rounded-md shadow-[0_0_15px_2px_#00000033] md:w-[45%] lg:w-[30%]">
             <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-center !mb-[1rem]">Calculator</h1>
             <form action="" id="bmi-form" class="flex gap-[1.5rem] flex-col justify-center pl-[5px]">
                 <div class="gender flex flex-col gap-[0.2rem]">
@@ -54,7 +54,7 @@
                 <button type="submit" class="!py-[12px] bg-[#3b82f6] border-none rounded-md text-[#fff] cursor-pointer shadow-[0_0_20px_#0000000f] duration-[0.6s] ease hover:bg-[#1049a3]">Calculate</button>
             </form>
         </div>
-        <div class="display-section h-[80vh] bg-[#d1e1fa1a] border border-[#000] !p-[2rem] lg:h-[100vh] md:h-[70vh] w-[90%] flex gap-[2rem] flex-col items-center justify-center rounded-md shadow-[0_0_15px_2px_#00000033] md:w-[45%] lg:w-[30%]">
+        <div class="display-section h-[80vh] bg-[#d1e1fa1a] border border-[#000] !p-[2rem] lg:h-[100vh] md:h-[65vh] w-[90%] flex gap-[2rem] flex-col items-center justify-center rounded-md shadow-[0_0_15px_2px_#00000033] md:w-[45%] lg:w-[30%]">
             <div class="answer">
                 <span class="text-[2rem] font-semibold">Your BMI is:</span> 
                 <span id="result-value" class="text-[2rem] font-semibold">0</span>
